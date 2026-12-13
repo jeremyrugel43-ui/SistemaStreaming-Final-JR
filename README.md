@@ -1,227 +1,142 @@
-# 🎬 SistemaStreaming
+# SistemaStreaming
 
-Sistema de gestión de una plataforma de streaming desarrollado en Go. Permite administrar usuarios, contenidos, categorías, suscripciones e historial de reproducción mediante una aplicación de consola y una API REST.
+## 1. Descripción del proyecto
 
-Creado por Jeremy Rugel André Crúz.
+SistemaStreaming es una aplicación desarrollada en el lenguaje de programación Go, cuyo propósito es gestionar las principales operaciones de una plataforma de streaming.
 
-## 🚀 Tecnologías utilizadas
+El sistema permite administrar usuarios, contenidos audiovisuales, categorías, suscripciones e historial de reproducción. Además, incorpora una API REST que permite acceder a las funcionalidades mediante servicios web e intercambiar información utilizando el formato JSON.
 
-- Lenguaje de programación: Go.
-- Servidor HTTP: paquete `net/http`.
-- Formato de intercambio de datos: JSON.
-- Pruebas automatizadas: paquete `testing`.
-- Pruebas HTTP: paquete `net/http/httptest`.
-- Concurrencia: goroutines, WaitGroup y mutex.
-- Herramienta de pruebas de API: Postman.
+Este proyecto integra los conocimientos adquiridos durante las cuatro unidades de la asignatura.
 
-## 📁 Estructura del proyecto
+## 2. Objetivo general
+
+Desarrollar un sistema de gestión de streaming utilizando el lenguaje Go, aplicando programación modular, estructuras de datos, encapsulación, interfaces, polimorfismo, manejo de errores, servicios web, serialización JSON y mecanismos de concurrencia.
+
+## 3. Datos del proyecto
+
+- **Nombre:** SistemaStreaming.
+- **Lenguaje:** Go.
+- **Asignatura:** Generación de Servicios Web.
+- **Integrantes:** [Agregar nombres completos del grupo].
+- **Docente:** [Nombre del docente].
+- **Fecha:** Diciembre de 2026.
+- **Repositorio:** https://github.com/jeremyrugel43-ui/SistemaStreaming-Final-JR
+
+## 4. Principales funcionalidades
+
+### Gestión de usuarios
+Permite registrar, consultar, buscar y administrar usuarios del sistema, aplicando validaciones y encapsulación de datos.
+
+### Gestión de contenidos
+Permite registrar, consultar y eliminar contenidos audiovisuales.
+
+### Gestión de categorías
+Permite consultar las categorías disponibles para organizar los contenidos.
+
+### Gestión de suscripciones
+Permite registrar y consultar las suscripciones de los usuarios, incluyendo los planes disponibles.
+
+### Historial de reproducción
+Permite registrar reproducciones y consultar el historial de contenidos reproducidos por los usuarios.
+
+### API REST
+El sistema incorpora servicios web que permiten realizar operaciones mediante solicitudes HTTP y respuestas en formato JSON.
+
+### Concurrencia
+Se utilizan mecanismos de sincronización mediante mutex para proteger el acceso concurrente a determinadas estructuras de datos.
+
+### Pruebas automatizadas
+Se implementan pruebas para verificar el funcionamiento de los servicios web, sus respuestas y el comportamiento concurrente.
+
+## 5. Tecnologías utilizadas
+
+- Go.
+- Paquete net/http.
+- JSON.
+- Goroutines.
+- Mutex y sincronización.
+- Paquete testing.
+- httptest.
+- Postman.
+- Git y GitHub.
+
+## 6. Servicios web disponibles
+
+| Funcionalidad | Método HTTP | Endpoint |
+|---|---|---|
+| Estado del sistema | GET | /api/estado |
+| Consultar usuarios | GET | /api/usuarios |
+| Registrar usuarios | POST | /api/usuarios |
+| Consultar contenidos | GET | /api/contenidos |
+| Registrar contenidos | POST | /api/contenidos |
+| Eliminar contenidos | DELETE | /api/contenidos?id=1 |
+| Consultar categorías | GET | /api/categorias |
+| Consultar suscripciones | GET | /api/suscripciones |
+| Registrar suscripciones | POST | /api/suscripciones |
+| Consultar reproducciones | GET | /api/reproduccion |
+| Registrar reproducciones | POST | /api/reproduccion |
+
+También se permite consultar categorías por identificador y filtrar el historial de reproducción por usuario.
+
+## 7. Estructura del proyecto
 
 ```text
 SistemaStreaming/
 │
 ├── api/
-│   ├── servidor.go
-│   ├── usuarios.go
-│   ├── contenidos.go
-│   ├── categorias.go
-│   ├── suscripciones.go
-│   ├── reproduccion.go
-│   └── api_test.go
-│
 ├── categorias/
 ├── contenidos/
 ├── reproduccion/
 ├── suscripciones/
 ├── usuarios/
+├── postman/
+├── .postman/
 │
 ├── main.go
 ├── go.mod
 └── README.md
 ```
 
-## ⚙️ Funcionalidades
+## 8. Instalación y ejecución
 
-### Gestión de usuarios
-- Registrar usuarios.
-- Consultar usuarios.
-- Validar información.
-- Manejar errores.
-
-### Gestión de contenidos
-- Registrar contenidos.
-- Consultar contenidos.
-- Eliminar contenidos.
-- Administrar información de películas y otros contenidos.
-
-### Gestión de categorías
-- Consultar las categorías disponibles.
-- Buscar categorías mediante su identificador.
-
-### Gestión de suscripciones
-- Registrar suscripciones.
-- Consultar suscripciones.
-- Validar planes disponibles.
-- Controlar suscripciones activas.
-
-### Historial de reproducción
-- Registrar reproducciones.
-- Consultar el historial.
-- Consultar reproducciones por usuario.
-- Validar fechas.
-
-## 🌐 API REST
-
-El sistema utiliza un servidor HTTP que funciona en:
-
-`http://localhost:8080`
-
-### Endpoints disponibles
-
-| Método | Endpoint | Funcionalidad |
-|---|---|---|
-| GET | `/api/estado` | Consultar estado del servidor |
-| GET | `/api/usuarios` | Listar usuarios |
-| POST | `/api/usuarios` | Registrar usuario |
-| GET | `/api/contenidos` | Listar contenidos |
-| POST | `/api/contenidos` | Registrar contenido |
-| DELETE | `/api/contenidos?id=1` | Eliminar contenido |
-| GET | `/api/categorias` | Listar categorías |
-| GET | `/api/categorias?id=1` | Consultar categoría |
-| GET | `/api/suscripciones` | Listar suscripciones |
-| POST | `/api/suscripciones` | Registrar suscripción |
-| GET | `/api/reproduccion` | Consultar historial |
-| POST | `/api/reproduccion` | Registrar reproducción |
-| GET | `/api/reproduccion?idUsuario=101` | Consultar historial por usuario |
-
-### Ejemplo de registro de usuario
-
-Método: POST
-
-Endpoint: `/api/usuarios`
-
-```json
-{
-    "id": 101,
-    "nombre": "Jeremy Rugel",
-    "correo": "jeremy@gmail.com",
-    "plan": "Premium"
-}
-```
-
-### Ejemplo de registro de contenido
-
-Método: POST
-
-Endpoint: `/api/contenidos`
-
-```json
-{
-    "id": 1,
-    "nombre": "Interestelar",
-    "tipo": "Pelicula",
-    "categoria": "Ciencia Ficcion",
-    "duracion": "2h 49min"
-}
-```
-
-### Ejemplo de registro de suscripción
-
-Método: POST
-
-Endpoint: `/api/suscripciones`
-
-```json
-{
-    "idUsuario": 101,
-    "plan": "Premium"
-}
-```
-
-### Ejemplo de registro de reproducción
-
-Método: POST
-
-Endpoint: `/api/reproduccion`
-
-```json
-{
-    "idUsuario": 101,
-    "contenido": "Interestelar",
-    "fecha": "12/12/2026"
-}
-```
-
-## 🔒 Concurrencia
-
-Se incorporaron mecanismos de sincronización mediante mutex para proteger el acceso concurrente a estructuras de datos compartidas.
-
-También se utilizaron goroutines y WaitGroup para ejecutar pruebas concurrentes.
-
-## 🧪 Pruebas automatizadas
-
-El proyecto incluye pruebas para verificar:
-
-- Estado del servidor.
-- Consulta de categorías.
-- Validación de métodos HTTP.
-- Consulta de contenidos.
-- Consulta de suscripciones.
-- Consulta del historial de reproducción.
-- Registro concurrente de reproducciones.
-- Consulta concurrente de categorías.
-
-Para ejecutar las pruebas:
+Clonar el repositorio:
 
 ```bash
-go test ./...
+git clone https://github.com/jeremyrugel43-ui/SistemaStreaming-Final-JR.git
 ```
 
-Para visualizar los resultados detallados:
+Ingresar a la carpeta:
 
 ```bash
-go test -v ./...
+cd SistemaStreaming-Final-JR
 ```
 
-Para detectar condiciones de carrera, cuando CGO y un compilador C estén configurados:
-
-```bash
-go test -race ./...
-```
-
-## ▶️ Instalación y ejecución
-
-1. Clonar el repositorio:
-
-```bash
-git clone https://github.com/jeremyrugel43-ui/SistemaStreaming-2-.git
-```
-
-2. Ingresar a la carpeta:
-
-```bash
-cd SistemaStreaming-2-
-```
-
-3. Compilar el proyecto:
+Compilar el proyecto:
 
 ```bash
 go build ./...
 ```
 
-4. Ejecutar el sistema:
+Ejecutar las pruebas:
+
+```bash
+go test ./...
+```
+
+Ejecutar el sistema:
 
 ```bash
 go run .
 ```
 
-5. Abrir Postman y probar los endpoints disponibles en `http://localhost:8080`.
+## 9. Pruebas de funcionamiento
 
-## 👨‍💻 Autor
+Las funcionalidades de la API REST pueden probarse mediante Postman.
 
-**Jeremy Rugel**
+Las pruebas automatizadas permiten verificar las respuestas de los servicios, los métodos HTTP y el comportamiento concurrente.
 
-Proyecto académico desarrollado en Go como parte de las actividades de programación y desarrollo de software.
+## 10. Conclusión
 
----
+El desarrollo de SistemaStreaming permitió integrar los conocimientos adquiridos durante las cuatro unidades de la asignatura, fortaleciendo las habilidades de programación en Go, organización modular, manejo de datos, desarrollo de servicios web y pruebas de software.
 
-**SistemaStreaming – Gestión de contenidos y servicios de streaming.**
+El proyecto representa una base funcional que puede ampliarse en el futuro mediante nuevas tecnologías como inteligencia artificial, computación en la nube y sistemas de recomendación personalizados.
