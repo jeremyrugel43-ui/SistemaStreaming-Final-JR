@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -15,7 +16,10 @@ type Reproduccion struct {
 }
 
 // Slice privado para almacenar el historial
-var historial []Reproduccion
+var (
+	historial []Reproduccion
+	mutex     sync.RWMutex
+)
 
 // GETTERS
 
@@ -92,6 +96,8 @@ func NuevaReproduccion(id int, contenido string, fecha string) (Reproduccion, er
 
 // Registrar reproduccion
 func RegistrarReproduccion(id int, contenido string, fecha string) error {
+	mutex.Lock()
+	defer mutex.Unlock()
 
 	nueva, err := NuevaReproduccion(id, contenido, fecha)
 
@@ -108,6 +114,8 @@ func RegistrarReproduccion(id int, contenido string, fecha string) error {
 
 // Mostrar historial
 func MostrarHistorial() {
+	mutex.RLock()
+	defer mutex.RUnlock()
 
 	fmt.Println("====== HISTORIAL DE REPRODUCCION ======")
 
@@ -123,4 +131,15 @@ func MostrarHistorial() {
 		fmt.Println("Fecha:", registro.GetFecha())
 		fmt.Println("-------------------------")
 	}
+}
+
+// ListarHistorial devuelve una copia del historial de reproduccion.
+func ListarHistorial() []Reproduccion {
+	mutex.RLock()
+	defer mutex.RUnlock()
+
+	lista := make([]Reproduccion, len(historial))
+	copy(lista, historial)
+
+	return lista
 }

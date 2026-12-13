@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 )
 
 // Estructura Contenido con atributos privados (encapsulación)
@@ -16,7 +17,10 @@ type Contenido struct {
 }
 
 // Slice privado para almacenar contenidos
-var listaContenidos []Contenido
+var (
+	listaContenidos []Contenido
+	mutex           sync.RWMutex
+)
 
 // Constructor de contenido
 func NuevoContenido(id int, nombre, tipo, categoria, duracion string) (Contenido, error) {
@@ -126,6 +130,9 @@ func (c *Contenido) SetDuracion(duracion string) error {
 // Registrar contenido
 func RegistrarContenido(id int, nombre, tipo, categoria, duracion string) error {
 
+	mutex.Lock()
+	defer mutex.Unlock()
+
 	for _, contenido := range listaContenidos {
 		if contenido.id == id {
 			return errors.New("ya existe un contenido con ese ID")
@@ -147,6 +154,9 @@ func RegistrarContenido(id int, nombre, tipo, categoria, duracion string) error 
 // Mostrar contenidos
 func MostrarContenidos() {
 
+	mutex.RLock()
+	defer mutex.RUnlock()
+
 	fmt.Println("====== CATALOGO STREAMING ======")
 
 	if len(listaContenidos) == 0 {
@@ -167,6 +177,9 @@ func MostrarContenidos() {
 
 // Buscar contenido
 func ObtenerContenido(id int) (Contenido, error) {
+
+	mutex.RLock()
+	defer mutex.RUnlock()
 
 	for _, contenido := range listaContenidos {
 		if contenido.id == id {
@@ -196,6 +209,9 @@ func BuscarContenido(id int) {
 // Eliminar contenido
 func EliminarContenido(id int) error {
 
+	mutex.Lock()
+	defer mutex.Unlock()
+
 	for i, contenido := range listaContenidos {
 
 		if contenido.id == id {
@@ -214,4 +230,16 @@ func EliminarContenido(id int) error {
 	fmt.Println("Error:", err)
 
 	return err
+}
+
+// ListarContenidos devuelve una copia de todos los contenidos registrados.
+func ListarContenidos() []Contenido {
+
+	mutex.RLock()
+	defer mutex.RUnlock()
+
+	lista := make([]Contenido, len(listaContenidos))
+	copy(lista, listaContenidos)
+
+	return lista
 }

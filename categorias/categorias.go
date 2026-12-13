@@ -99,3 +99,10 @@ func BuscarCategoria(nombre string) {
 
 	fmt.Println("Categoria encontrada:", categoria.GetNombre())
 }
+
+// ListarCategorias devuelve todas las categorias disponibles.
+func ListarCategorias() []Categoria {
+	lista := make([]Categoria, len(listaCategorias))
+	copy(lista, listaCategorias[:])
+	return lista
+}

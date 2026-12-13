@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"streaming/api"
 	"streaming/categorias"
 	"streaming/contenidos"
 	"streaming/reproduccion"
@@ -292,6 +293,10 @@ func main() {
 
 	// Creamos el gestor de usuarios una sola vez
 	gestorUsuarios := usuarios.NuevoGestor()
+
+	// Iniciamos el servidor web en una goroutine.
+	go api.IniciarServidor(gestorUsuarios)
+
 	// Probamos la primera implementacion
 	fmt.Println("\n--- GESTOR DE MEMORIA ---")
 	usuarios.ProbarPolimorfismo(usuarios.NuevoGestor())

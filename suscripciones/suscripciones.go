@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"sync"
 )
 
 // Estructura Suscripcion con atributos privados
@@ -23,7 +24,10 @@ var planes = map[string]float64{
 }
 
 // Slice privado para almacenar suscripciones
-var listaSuscripciones []Suscripcion
+var (
+	listaSuscripciones []Suscripcion
+	mutex              sync.RWMutex
+)
 
 // GETTERS
 
@@ -119,6 +123,8 @@ func MostrarPlanes() {
 
 // Registrar suscripcion
 func RegistrarSuscripcion(id int, plan string) error {
+	mutex.Lock()
+	defer mutex.Unlock()
 
 	for _, s := range listaSuscripciones {
 		if s.idUsuario == id && s.estado == "Activa" {
@@ -143,6 +149,8 @@ func RegistrarSuscripcion(id int, plan string) error {
 
 // Mostrar suscripciones
 func MostrarSuscripciones() {
+	mutex.RLock()
+	defer mutex.RUnlock()
 
 	fmt.Println("====== SUSCRIPCIONES ======")
 
@@ -159,4 +167,15 @@ func MostrarSuscripciones() {
 		fmt.Println("Estado:", s.GetEstado())
 		fmt.Println("--------------------")
 	}
+}
+
+// ListarSuscripciones devuelve una copia de las suscripciones registradas.
+func ListarSuscripciones() []Suscripcion {
+	mutex.RLock()
+	defer mutex.RUnlock()
+
+	lista := make([]Suscripcion, len(listaSuscripciones))
+	copy(lista, listaSuscripciones)
+
+	return lista
 }
